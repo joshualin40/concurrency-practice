@@ -6,6 +6,7 @@
 using namespace std;
 
  // mutex should be bounded together with the resource its protecting
+ // mutex: 
 
 class LogFile {
     std::mutex m_mutex; 
@@ -47,6 +48,11 @@ int main() {
     // the lock is almost never free as printing to cout is slow. after it is unlocked there is only a few nanoseconds
     // in the few nanoseconds, t1 takes longer to wake up, a few microseconds 
 // added the sleep line gives the other thread enough time to wake up and unlock the mutex for itself
+
+// What is a data race? 
+//  when two threads are competing for the same resource such as cout and execute at the 
+// same time, the result can be non-deterministic. thus we use a mutex to protect that 
+// resource
 
 // not recommended to use mutex lock/unlock in case the code after locking throws an exception
 // which makes mu lock forever. so we lock in in a lock_guard
@@ -93,3 +99,12 @@ void function_0(myStack& st) {
     // 1. Use mutex to synchronize data access
     // 2. Never leak a handle of data to outside
     // 3. Design interface appropriately
+
+
+// what exactly is a mutex and what happens when you call .lock()
+    // a syncrhonization object for multi-threading 
+    // when a thread owns a mutex, it is the only thread that can execute
+    // some specific critical code section 
+
+    // when thread B calls .lock() when thread A already owns it, thread B blocks
+    // and goes to sleep until owner thread releases lock through .unlock()   
