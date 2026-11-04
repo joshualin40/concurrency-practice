@@ -18,8 +18,13 @@ class LogFile {
             std::lock_guard<mutex> locker(m_mutex); 
             f << "From " << id << ": " << value << endl; 
         }
-
-        
+        // Never return f to the outside world
+        // ofstream& getStream() { return f; } 
+            // a very bad idea: user can access f without unlocking mutex
+        // Never pass f as an argument to user provided fucntion 
+        void processF(void fun(ofstream&)) {
+            fun(f); 
+        }
 }; 
 
 void function_1(LogFile& log) {
@@ -61,3 +66,30 @@ the scope in which the lock_guard object was created, the lock_guard is destruct
 
     // then why can we pass log into t1?
         // std::ref 
+
+
+class myStack {
+    int* _data; 
+    std::mutex _mu; 
+    public: 
+        void pop(); // pops off the item on top of the stack 
+        int& top(); // returns item on top
+        // ... 
+};
+
+void function_0(myStack& st) {
+    int v = st.top(); 
+    st.pop();
+    // do_something(v); 
+} // function_0 will be used to launch a bunch of threads
+// is this code thread safe?
+ // thread-safe: function, object, piece of code can be accessed and used simultaenously by multiple threads
+ // wihtout data corruption, crahses, etc. 
+        // no. two threads can access the same reference to top(). 
+        // the culprit is the interface itself. inherently not thread-safe. 
+        // pop and top should be combined
+
+// In summary, to avoid Data Race:
+    // 1. Use mutex to synchronize data access
+    // 2. Never leak a handle of data to outside
+    // 3. Design interface appropriately
