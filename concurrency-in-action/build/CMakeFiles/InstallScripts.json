@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/joshua/Projects/Phillip/concurrency/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

@@ -1,0 +1,11 @@
+# ninja log v7
+3	379	1793755837868240605	CMakeFiles/build.dir/main.cpp.o	2038fb26310cfc22
+546	649	1793827968195570162	build	60de1eb124057fc0
+13	722	1793760043921991685	CMakeFiles/build.dir/3.cpp.o	cb2b326756453cf
+1	83	1794089547962289089	build.ninja	de93897825662dcf
+1	83	1794089547961478002	/Users/joshua/Projects/Phillip/concurrency/build/cmake_install.cmake	de93897825662dcf
+16	810	1793810004875800883	CMakeFiles/build.dir/4.cpp.o	b39fd7fd708383c6
+3	551	1793812606749915615	CMakeFiles/build.dir/practice.cpp.o	5b36b875fc91b528
+10	562	1793821156593818693	CMakeFiles/build.dir/2.cpp.o	5f44296d065aedc0
+3	419	1793825758468407447	CMakeFiles/build.dir/6.cpp.o	2151e88a06abedb9
+18	546	1793827967667129430	CMakeFiles/build.dir/atomic.cpp.o	da9723e4a7acb539

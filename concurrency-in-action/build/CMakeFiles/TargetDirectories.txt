@@ -1,0 +1,3 @@
+/Users/joshua/Projects/Phillip/concurrency/build/CMakeFiles/build.dir
+/Users/joshua/Projects/Phillip/concurrency/build/CMakeFiles/edit_cache.dir
+/Users/joshua/Projects/Phillip/concurrency/build/CMakeFiles/rebuild_cache.dir

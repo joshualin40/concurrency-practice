@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/Users/joshua/Projects/Phillip/concurrency/build",
+  "command": "/usr/bin/clang++ -g -std=gnu++23 -arch arm64 -o CMakeFiles/build.dir/2-managing-threads.cpp.o -c /Users/joshua/Projects/Phillip/concurrency/2-managing-threads.cpp",
+  "file": "/Users/joshua/Projects/Phillip/concurrency/2-managing-threads.cpp",
+  "output": "/Users/joshua/Projects/Phillip/concurrency/build/CMakeFiles/build.dir/2-managing-threads.cpp.o"
+}
+]
